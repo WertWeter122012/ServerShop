@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence
+             https://jakarta.ee/xml/ns/persistence/persistence_3_1.xsd"
+             version="3.1">
+
+    <persistence-unit name="kurs_persistence"> <!-- Убедитесь, что имя совпадает с тем, что в коде -->
+        <description>Test hibernate persistence</description>
+        <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+
+        <!-- ЯВНО УКАЖИТЕ ВСЕ ВАШИ КЛАССЫ-МОДЕЛИ ЗДЕСЬ: -->
+        <class>com.ServerShop.app.models.Equipment</class>
+        <class>com.ServerShop.app.models.Client</class>
+        <class>com.ServerShop.app.models.Contract</class>
+        <class>com.ServerShop.app.models.ContractItem</class>
+        <class>com.ServerShop.app.models.Lead</class>
+        <class>com.ServerShop.app.models.SystemManager</class>
+
+        <properties>
+            <property name="jakarta.persistence.jdbc.driver" value="com.mysql.cj.jdbc.Driver" />
+            <property name="jakarta.persistence.jdbc.url" value="jdbc:mysql://localhost:3306/lab_db" />
+            <property name="jakarta.persistence.jdbc.user" value="root" />
+            <property name="jakarta.persistence.jdbc.password" value="123456" /> <!-- ваш пароль -->
+
+            <property name="hibernate.show_sql" value="true" />
+            <property name="hibernate.format_sql" value="true" />
+
+            <!-- Эта настройка заставит Hibernate создавать/обновлять таблицы сам (удобно для тестов) -->
+            <property name="hibernate.hbm2ddl.auto" value="update" />
+        </properties>
+    </persistence-unit>
+</persistence>
